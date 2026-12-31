@@ -1,9 +1,12 @@
-const CACHE_NAME = "quran-quest-shell-v1";
+const CACHE_NAME = "quran-quest-shell-v2";
+const BASE_URL = new URL("./", self.registration.scope).href;
+const appUrl = path => new URL(path, BASE_URL).href;
+const INDEX_URL = appUrl("index.html");
 const APP_FILES = [
-  "/index.html",
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png"
+  INDEX_URL,
+  appUrl("manifest.webmanifest"),
+  appUrl("icons/icon-192.png"),
+  appUrl("icons/icon-512.png")
 ];
 
 self.addEventListener("install", event => {
@@ -27,7 +30,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || !url.href.startsWith(BASE_URL)) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
@@ -35,11 +38,11 @@ self.addEventListener("fetch", event => {
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put("/index.html", copy));
+            caches.open(CACHE_NAME).then(cache => cache.put(INDEX_URL, copy));
           }
           return response;
         })
-        .catch(() => caches.match("/index.html"))
+        .catch(() => caches.match(INDEX_URL))
     );
     return;
   }
