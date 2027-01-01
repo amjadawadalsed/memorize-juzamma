@@ -1,4 +1,4 @@
-const CACHE_NAME = "quran-quest-shell-v2";
+const CACHE_NAME = "quran-quest-shell-v10";
 const BASE_URL = new URL("./", self.registration.scope).href;
 const appUrl = path => new URL(path, BASE_URL).href;
 const INDEX_URL = appUrl("index.html");
@@ -20,7 +20,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && key !== "qq-audio").map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
