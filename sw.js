@@ -1,4 +1,4 @@
-const CACHE_NAME = "quran-quest-shell-v12";
+const CACHE_NAME = "quran-quest-shell-v13";
 const BASE_URL = new URL("./", self.registration.scope).href;
 const appUrl = path => new URL(path, BASE_URL).href;
 const INDEX_URL = appUrl("index.html");
@@ -6,7 +6,21 @@ const APP_FILES = [
   INDEX_URL,
   appUrl("manifest.webmanifest"),
   appUrl("icons/icon-192.png"),
-  appUrl("icons/icon-512.png")
+  appUrl("icons/icon-512.png"),
+  appUrl("vendor/supabase.js"),
+  appUrl("vendor/fonts.css"),
+  appUrl("vendor/amiri-arabic-400-normal.woff2"),
+  appUrl("vendor/amiri-latin-400-normal.woff2"),
+  appUrl("vendor/amiri-arabic-700-normal.woff2"),
+  appUrl("vendor/amiri-latin-700-normal.woff2"),
+  appUrl("vendor/cairo-arabic-400-normal.woff2"),
+  appUrl("vendor/cairo-latin-400-normal.woff2"),
+  appUrl("vendor/cairo-arabic-600-normal.woff2"),
+  appUrl("vendor/cairo-latin-600-normal.woff2"),
+  appUrl("vendor/cairo-arabic-700-normal.woff2"),
+  appUrl("vendor/cairo-latin-700-normal.woff2"),
+  appUrl("vendor/cairo-arabic-800-normal.woff2"),
+  appUrl("vendor/cairo-latin-800-normal.woff2")
 ];
 
 self.addEventListener("install", event => {
