@@ -1,4 +1,4 @@
-const CACHE_NAME = "quran-quest-shell-v10";
+const CACHE_NAME = "quran-quest-shell-v11";
 const BASE_URL = new URL("./", self.registration.scope).href;
 const appUrl = path => new URL(path, BASE_URL).href;
 const INDEX_URL = appUrl("index.html");
