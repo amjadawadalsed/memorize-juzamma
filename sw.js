@@ -1,4 +1,4 @@
-const CACHE_NAME = "quran-quest-shell-v11";
+const CACHE_NAME = "quran-quest-shell-v12";
 const BASE_URL = new URL("./", self.registration.scope).href;
 const appUrl = path => new URL(path, BASE_URL).href;
 const INDEX_URL = appUrl("index.html");
@@ -36,13 +36,13 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(request)
         .then(response => {
-          if (response.ok) {
+          if (response.ok && (url.pathname === new URL(INDEX_URL).pathname || url.pathname === new URL(BASE_URL).pathname)) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then(cache => cache.put(INDEX_URL, copy));
           }
           return response;
         })
-        .catch(() => caches.match(INDEX_URL))
+        .catch(() => caches.match(request).then(r => r || caches.match(INDEX_URL)))
     );
     return;
   }

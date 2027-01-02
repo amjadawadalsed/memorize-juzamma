@@ -248,10 +248,10 @@ if(!SB)return m.textContent="خدمة الحسابات غير مفعّلة";
 if((mode==="up"||mode==="setup")&&(nm.length<2||nm.length>20))return m.textContent="اكتب اسمًا من ٢ إلى ٢٠ حرفًا";
 try{
 if(mode==="up"){if(!em||pw.length<6)return m.textContent="أدخل بريدًا وكلمة مرور (٦ أحرف على الأقل)";
-const{data,error}=await SB.auth.signUp({email:em,password:pw,options:{data:{name:nm,avatar:AUTH.av}}});if(error)throw error;
+const{data,error}=await SB.auth.signUp({email:em,password:pw,options:{data:{name:nm,avatar:AUTH.av},emailRedirectTo:new URL("welcome.html",location.href).href}});if(error)throw error;
 if(data.session){hideAux();await afterLogin(data.user)}else m.textContent="أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول ✅"}
 else if(mode==="in"){const{data,error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error)throw error;hideAux();await afterLogin(data.user)}
-else if(mode==="reset"){const{error}=await SB.auth.resetPasswordForEmail(em);if(error)throw error;m.textContent="أرسلنا رابط استعادة كلمة المرور إلى بريدك"}
+else if(mode==="reset"){const{error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:new URL("welcome.html",location.href).href});if(error)throw error;m.textContent="أرسلنا رابط استعادة كلمة المرور إلى بريدك"}
 else{const{error}=await SB.from("players").insert({id:ME.id,name:nm,avatar:AUTH.av});if(error)throw error;hideAux();await afterLogin({id:ME.id,email:ME.email,user_metadata:{}})}
 }catch(e){m.textContent=arErr(e)}}
 function mergeState(r){if(r&&r.xp>S.xp){const sd=S.sound;S=Object.assign({},S,r,{sound:sd,seen:true});if(![15,30,45,60].includes(S.goal))S.goal=30;save()}}

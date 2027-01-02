@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مرحبًا بك — رحلتي مع جزء عمّ</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f3e8;color:#17332f;font-family:Cairo,Tahoma,sans-serif;text-align:center;line-height:1.8}
+main{background:#fffdf8;border:1px solid #e6dfcc;border-radius:24px;padding:28px;margin:16px;max-width:380px}img{width:96px;border-radius:22px}
+a,button{display:block;width:100%;box-sizing:border-box;margin-top:14px;padding:12px;border:0;border-radius:999px;background:#0e5a55;color:#fff;font:700 1.05rem inherit;text-decoration:none;cursor:pointer}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid #e6dfcc;font:inherit}[hidden]{display:none}</style></head><body>
+<main><img src="icons/icon-192.png" alt=""><h1 id="t">لحظة من فضلك…</h1><p id="p"></p>
+<div id="pw" hidden><input id="in" type="password" minlength="6" autocomplete="new-password" placeholder="كلمة المرور الجديدة"><button id="save">حفظ كلمة المرور</button></div>
+<a id="go" href="./" hidden>ابدأ رحلتك</a></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=i=>document.getElementById(i),show=(t,p,go=true)=>{$("t").textContent=t;$("p").textContent=p;$("go").hidden=!go};
+const q=new URLSearchParams(location.hash.slice(1)||location.search),recovery=q.get("type")==="recovery";
+(async()=>{if(q.get("error")||q.get("error_code"))return show("انتهت صلاحية الرابط","ربما استُخدم من قبل. جرّب تسجيل الدخول من التطبيق.");
+if(!window.supabase)return show("تعذّر التحميل","تأكد من الإنترنت ثم حدّث الصفحة.",false);
+const sb=window.supabase.createClient("https://niamkyxcavwtqtkzulwm.supabase.co","sb_publishable_9tok58c3_6ZLQ9GI9qsRYQ_LlnCzzd4");
+const{data}=await sb.auth.getSession();history.replaceState(null,"",location.pathname);
+if(!data.session)return show("أهلًا بك","افتح التطبيق وسجّل الدخول ببريدك وكلمة المرور.");
+if(recovery){show("كلمة مرور جديدة","اكتب ستة أحرف أو أكثر.",false);$("pw").hidden=false;
+$("save").onclick=async()=>{const{error}=await sb.auth.updateUser({password:$("in").value});if(error)return $("p").textContent="تعذّر الحفظ، تأكد من طول كلمة المرور";$("pw").hidden=true;show("تم الحفظ","استخدم كلمة المرور الجديدة من الآن.")};return}
+show("تم تأكيد بريدك، أهلًا بك!","بسم الله نبدأ رحلتك مع جزء عمّ. وإن فتحت الرابط خارج التطبيق، فارجع إليه وسجّل الدخول.")})().catch(()=>show("حدث خطأ","حدّث الصفحة أو سجّل الدخول من التطبيق."));
+</script></body></html>
